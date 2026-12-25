@@ -49,6 +49,8 @@ Do steps 2 and 3 together. With only one of them, enquiries fail or go unchecked
 
 ## Part 4: Connect the website
 
+The simplest way is to paste the `/exec` URL into `enquiryEndpoint` in `config/company.ts` and push. To set it without changing code:
+
 1. On GitHub, open the repository and go to **Settings > Secrets and variables > Actions > Variables**.
 2. Add a repository **variable** (not a secret, because it's public in the website anyway) named `ENQUIRY_ENDPOINT` with the `/exec` URL.
 3. Open **Actions > Deploy website > Run workflow**.

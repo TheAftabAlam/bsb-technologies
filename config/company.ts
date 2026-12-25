@@ -35,7 +35,8 @@ export const company = {
    * Apps Script web app URL (ends in /exec). It is public by design.
    * The NEXT_PUBLIC_ENQUIRY_ENDPOINT variable overrides this when set.
    */
-  enquiryEndpoint: "",
+  enquiryEndpoint:
+    "https://script.google.com/macros/s/AKfycbxYWJoWipJu2jo9JHH9NRfm9F_NcZCS6K0VbPDYOa1QVdWxpLcS2YCMeYpmsmmRDfAGkA/exec",
   /** Optional Cloudflare Turnstile SITE key. NEXT_PUBLIC_TURNSTILE_SITE_KEY overrides it. */
   turnstileSiteKey: "",
 

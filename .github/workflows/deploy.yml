@@ -39,7 +39,9 @@ jobs:
 
       - name: Warn if the enquiry form isn't connected
         if: vars.ENQUIRY_ENDPOINT == ''
-        run: echo "::warning::ENQUIRY_ENDPOINT isn't set, so the enquiry form can't save enquiries. See integrations/google-sheets/SETUP.md"
+        run: |
+          grep -q 'enquiryEndpoint: ""' config/company.ts || exit 0
+          echo "::warning::No enquiry endpoint is set, so the enquiry form can't save enquiries. See integrations/google-sheets/SETUP.md"
 
       - name: Build static site
         run: npm run build

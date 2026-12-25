@@ -57,7 +57,7 @@ Put the picture in `public/images/`. The project's page, sitemap entry and butto
 
 ## Enquiry form and Google Sheets
 
-Follow [`integrations/google-sheets/SETUP.md`](integrations/google-sheets/SETUP.md). Until that's done, the form shows its error message instead of pretending to work.
+Follow [`integrations/google-sheets/SETUP.md`](integrations/google-sheets/SETUP.md). The web app address is `enquiryEndpoint` in `config/company.ts`. Without a working address, the form shows its error message instead of pretending to work.
 
 ## Deployment
 
@@ -67,7 +67,7 @@ First-time setup: **Settings > Pages > Source: GitHub Actions**.
 
 | Repository variable (Settings > Secrets and variables > Actions > Variables) | Needed? |
 | --- | --- |
-| `ENQUIRY_ENDPOINT` | Yes, for the form to work |
+| `ENQUIRY_ENDPOINT` | Optional. Overrides `enquiryEndpoint` in `config/company.ts` |
 | `TURNSTILE_SITE_KEY` | Only if you use Cloudflare Turnstile |
 
 These are variables rather than secrets because anything in a static website is public. Real secrets stay in Apps Script.

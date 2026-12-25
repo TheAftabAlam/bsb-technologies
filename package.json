@@ -16,7 +16,8 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
+    "@fontsource-variable/montserrat": "^6.0.0",
+    "@fontsource-variable/raleway": "^6.0.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",

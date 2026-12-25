@@ -10,11 +10,11 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className="reveal max-w-3xl">
-      <Tag id={id} className={Tag === "h1" ? "title-xl" : "title-lg"}>
+    <div className="reveal max-w-4xl">
+      <Tag id={id} className={`text-metal text-balance ${Tag === "h1" ? "title-xl" : "title-lg"}`}>
         {title}
       </Tag>
-      {children && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">{children}</p>}
+      {children && <p className="mt-5 max-w-2xl text-mist">{children}</p>}
     </div>
   );
 }

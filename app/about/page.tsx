@@ -1,4 +1,5 @@
 import { CtaBand } from "@/components/sections/cta-band";
+import { Picture } from "@/components/ui/picture";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/config/company";
 import { pageMeta } from "@/lib/site";
@@ -20,9 +21,9 @@ const beliefs = [
 export default function AboutPage() {
   return (
     <>
-      <section className="shell pb-16 pt-16 lg:pb-24 lg:pt-24">
+      <section className="shell pb-20 pt-20 lg:pb-32 lg:pt-32">
         <SectionHeading as="h1" title="Good software shouldn't be only for big companies" />
-        <div className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-14 grid gap-x-16 gap-y-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-5 text-lg leading-relaxed text-mist">
             <p className="text-fg">
               {company.name} helps businesses modernize their operations through websites, mobile apps and customized
@@ -54,7 +55,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-night">
+      <div className="relative h-72 overflow-hidden border-y border-line bg-black sm:h-[26rem] lg:h-[36rem]">
+        <Picture name="mark" alt="The BSB mark: a letter B with an S-shaped channel of light running through it" sizes="100vw" className="size-full object-cover" />
+      </div>
+      <section className="bg-night">
         <div className="shell grid gap-x-16 py-16 sm:grid-cols-2 lg:py-24">
           {beliefs.map((item) => (
             <div key={item.title} className="reveal border-t border-line py-8">

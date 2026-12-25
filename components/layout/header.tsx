@@ -6,49 +6,71 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
-import { navigation } from "@/config/navigation";
+import { demoHref, navigation } from "@/config/navigation";
+import { industries } from "@/data/industries";
+import { solutions } from "@/data/solutions";
+
+type MenuName = "solutions" | "industries";
+const ease = [0.22, 0.8, 0.24, 1] as const;
+
+const menuItems: Record<MenuName, { title: string; href: string }[]> = {
+  solutions: solutions.map((item) => ({ title: item.title, href: `/solutions/#${item.slug}` })),
+  industries: industries.map((item) => ({ title: item.title, href: `/industries/#${item.slug}` })),
+};
 
 export function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const [menu, setMenu] = useState<MenuName | null>(null);
+  const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => pathname.startsWith(href);
+  const closeAll = () => { clearTimeout(timer.current); setMenu(null); setMobile(false); };
+  const hover = (name: MenuName | null) => (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMenu(name), name ? 90 : 220);
+  };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!menu) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenu(null);
+      header.current?.querySelector<HTMLElement>(`[aria-controls="menu-${menu}"]`)?.focus();
+    };
+    const onOutside = (event: Event) => { if (!header.current?.contains(event.target as Node)) setMenu(null); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
+    };
+  }, [menu]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!mobile) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
+        setMobile(false);
         toggle.current?.focus();
         return;
       }
       if (event.key !== "Tab" || !header.current) return;
       // Keep keyboard focus inside the open menu.
-      const items = [...header.current.querySelectorAll<HTMLElement>("a, button")].filter(
-        (item) => item.offsetParent !== null,
-      );
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      const items = [...header.current.querySelectorAll<HTMLElement>("a, button")].filter((item) => item.offsetParent !== null && !item.closest("[inert]"));
+      const [first, last] = [items[0], items[items.length - 1]];
+      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
         event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+        (event.shiftKey ? last : first).focus();
       }
     };
     const wide = window.matchMedia("(min-width: 1024px)");
-    const onWide = () => wide.matches && setOpen(false);
+    const onWide = () => { if (wide.matches) setMobile(false); };
     document.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
     document.body.style.overflow = "hidden";
@@ -57,82 +79,107 @@ export function Header() {
       wide.removeEventListener("change", onWide);
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [mobile]);
+
+  const linkClass =
+    "flex h-(--header) items-center gap-1 transition-colors hover:text-blue-lit aria-expanded:text-blue-lit data-active:text-blue-lit";
 
   return (
-    <header
-      ref={header}
-      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled || open ? "border-line bg-ink/85 backdrop-blur-xl" : "border-transparent bg-transparent"
-      }`}
-    >
-      <div className="shell flex h-18 items-center justify-between gap-6">
-        <Link href="/" aria-label="BSB Technologies home" onClick={() => setOpen(false)}>
-          <Logo />
-        </Link>
+    <header ref={header} className="sticky top-0 z-50 bg-ink">
+      <div className="mx-auto flex h-(--header) w-full max-w-(--container) items-center gap-8 px-2.5 min-[1300px]:px-0">
+        <Link href="/" aria-label="BSB Technologies home" onClick={closeAll}><Logo /></Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Main" className="mr-auto hidden lg:block">
+          <ul className="flex gap-6">
             {navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className="relative block rounded-lg px-3.5 py-2 text-[0.95rem] font-medium text-mist transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3.5 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-linear-to-r aria-[current=page]:after:from-blue-lit aria-[current=page]:after:to-violet"
-                >
-                  {item.label}
-                </Link>
+              <li key={item.href} className="relative" onPointerLeave={"menu" in item ? hover(null) : undefined}>
+                {"menu" in item ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-expanded={menu === item.menu}
+                      aria-controls={`menu-${item.menu}`}
+                      data-active={isActive(item.href) || undefined}
+                      onPointerEnter={hover(item.menu)}
+                      onClick={(event) => {
+                        clearTimeout(timer.current);
+                        // A mouse has already opened it by hovering, so its click shouldn't close it again.
+                        setMenu(menu === item.menu && event.detail === 0 ? null : item.menu);
+                      }}
+                      className={linkClass}
+                    >
+                      {item.label}
+                    </button>
+                    <AnimatePresence>
+                      {menu === item.menu && (
+                        <m.ul
+                          id={`menu-${item.menu}`}
+                          className="absolute left-0 top-[52px] bg-menu py-2"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.2, ease }}
+                        >
+                          {[...menuItems[item.menu], { title: `All ${item.label.toLowerCase()}`, href: item.href }].map((entry) => (
+                            <li key={entry.href}>
+                              <Link href={entry.href} onClick={closeAll} className="flex h-10 items-center whitespace-nowrap px-6 transition-colors hover:text-blue-lit">{entry.title}</Link>
+                            </li>
+                          ))}
+                        </m.ul>
+                      )}
+                    </AnimatePresence>
+                  </>
+                ) : (
+                  <Link href={item.href} onClick={closeAll} aria-current={isActive(item.href) ? "page" : undefined} data-active={isActive(item.href) || undefined} className={linkClass}>
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
         </nav>
 
-        <Link href="/contact/#enquiry" className="btn btn-primary hidden min-h-11! py-2! lg:inline-flex">
-          Book a Consultation
-        </Link>
+        <Link href={demoHref} onClick={closeAll} className="btn btn-primary btn-sm hidden lg:inline-flex">Book a Demo</Link>
 
         <button
           ref={toggle}
           type="button"
-          className="-mr-2 grid size-11 place-items-center rounded-lg lg:hidden"
-          aria-expanded={open}
+          className="-mr-2 ml-auto grid size-11 place-items-center lg:hidden"
+          aria-expanded={mobile}
           aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
+          aria-label={mobile ? "Close menu" : "Open menu"}
+          onClick={() => setMobile((value) => !value)}
         >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          {mobile ? <X aria-hidden="true" className="size-7" strokeWidth={1.6} /> : <Menu aria-hidden="true" className="size-7" strokeWidth={1.6} />}
         </button>
       </div>
 
       <AnimatePresence>
-        {open && (
+        {mobile && (
           <m.nav
+            key="mobile"
             id="mobile-menu"
             aria-label="Mobile"
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-ink lg:hidden"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22, ease: [0.22, 0.8, 0.24, 1] }}
+            className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header))] overflow-y-auto bg-ink lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease }}
           >
-            <ul className="shell pt-4">
+            <ul className="space-y-5 px-6 pb-6 pt-11">
               {navigation.map((item) => (
-                <li key={item.href} className="border-b border-line">
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className="block py-4 text-2xl font-semibold tracking-tight text-mist aria-[current=page]:text-fg"
-                  >
-                    {item.label}
-                  </Link>
+                <li key={item.href}>
+                  <Link href={item.href} onClick={closeAll} aria-current={isActive(item.href) ? "page" : undefined} className="block py-1 font-medium">{item.label}</Link>
+                  {"menu" in item && (
+                    <ul className="mt-1 pl-4">
+                      {menuItems[item.menu].map((entry) => (
+                        <li key={entry.href}><Link href={entry.href} onClick={closeAll} className="block py-1.5 text-[#8e8e8e] transition-colors hover:text-white">{entry.title}</Link></li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
-              <li className="py-6">
-                <Link href="/contact/#enquiry" onClick={() => setOpen(false)} className="btn btn-primary w-full">
-                  Book a Consultation
-                </Link>
-              </li>
+              <li className="pt-2"><Link href={demoHref} onClick={closeAll} className="btn btn-primary btn-lg w-full">Book a Demo</Link></li>
             </ul>
           </m.nav>
         )}

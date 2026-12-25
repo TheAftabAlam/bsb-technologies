@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { StickyCta } from "@/components/layout/sticky-cta";
+import { ScrollCue } from "@/components/layout/scroll-cue";
 import { MotionProvider } from "@/components/ui/motion";
 import { company, contact } from "@/config/company";
 import { absoluteUrl, asset } from "@/lib/site";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#060a18", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#060606", colorScheme: "dark" };
 
 const organization = {
   "@context": "https://schema.org",
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-          <StickyCta />
+          <ScrollCue />
         </MotionProvider>
       </body>
     </html>

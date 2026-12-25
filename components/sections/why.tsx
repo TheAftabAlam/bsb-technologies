@@ -1,47 +1,43 @@
+"use client";
+
+import { ChevronLeft, ChevronRight, Compass, GraduationCap, IndianRupee, MessagesSquare, Rocket, SlidersHorizontal } from "lucide-react";
+import { useRef } from "react";
 import { reasons } from "@/data/content";
 
-const path = [
-  { when: "To start", what: "₹0", note: "No upfront development fee" },
-  { when: "Before work", what: "Agreed in writing", note: "Scope, price and milestones" },
-  { when: "As work progresses", what: "By milestone", note: "You know what each one covers" },
-];
+const icons = [SlidersHorizontal, Compass, IndianRupee, Rocket, GraduationCap, MessagesSquare];
 
+/** Row of large cards, three to a screen, that slides sideways. */
 export function Why() {
+  const track = useRef<HTMLUListElement>(null);
+  const slide = (direction: 1 | -1) => {
+    const list = track.current;
+    const card = list?.firstElementChild as HTMLElement | null;
+    if (list && card) list.scrollBy({ left: direction * (card.offsetWidth + 20), behavior: "smooth" });
+  };
+  const arrow = "grid size-12 place-items-center rounded-full border border-line-strong transition-colors hover:border-white";
   return (
-    <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div className="reveal relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#2b63f6,#5a45e0_62%,#7a4fe8)] p-7 text-white sm:p-10">
-        <svg viewBox="0 0 64 64" aria-hidden="true" className="absolute -right-10 -top-14 w-72 opacity-20">
-          <path d="M64 18.75H27a6.625 6.625 0 0 0 0 13.25H34a6.625 6.625 0 0 1 0 13.25H0" fill="none" stroke="#fff" strokeWidth="7" />
-        </svg>
-        <p className="text-[clamp(5rem,3rem+8vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.06em]">₹0</p>
-        <h3 className="title-md mt-4">Upfront development fee</h3>
-        <p className="mt-3 max-w-md leading-relaxed text-white/90">
-          Start the conversation and the planning without paying a development fee first. It isn&apos;t a free project:
-          here&apos;s how payment works.
-        </p>
-        <dl className="relative mt-8">
-          {path.map((step) => (
-            <div key={step.when} className="grid grid-cols-[7.5rem_1fr] gap-4 border-t border-white/25 py-3.5">
-              <dt className="text-white/85">{step.when}</dt>
-              <dd className="font-semibold">
-                {step.what}
-                <span className="block font-normal text-white/85">{step.note}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="relative mt-3 text-sm leading-relaxed text-white/85">
-          Hosting, domain and third-party charges are separate, and discussed before work begins.
-        </p>
+    <section className="bg-night py-[70px]" aria-labelledby="why-title">
+      <div className="mx-auto w-full max-w-(--container) px-2.5 min-[1300px]:px-0">
+        <h2 id="why-title" className="title-xl text-metal text-center">Why BSB Technologies</h2>
+        <ul ref={track} tabIndex={0} aria-label="Reasons to choose BSB Technologies" className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto [scrollbar-width:none] md:mt-[70px]">
+          {reasons.map((reason, index) => {
+            const Icon = icons[index % icons.length];
+            return (
+              <li key={reason.title} className="w-full shrink-0 snap-start overflow-hidden rounded-2xl bg-[linear-gradient(90deg,rgb(0_113_188/0.5),rgb(245_107_250/0.5)_17%)] md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
+                <div className="flex h-full min-h-[22rem] flex-col bg-black/75 p-6 md:min-h-[27rem] lg:px-10 lg:py-[30px]">
+                  <Icon aria-hidden="true" className="size-12 text-white" strokeWidth={1.25} />
+                  <h3 className="title-md mt-auto text-soft">{reason.title}</h3>
+                  <p className="mt-4 leading-[1.6] text-white/75">{reason.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-8 flex justify-center gap-3">
+          <button type="button" className={arrow} onClick={() => slide(-1)} aria-label="Previous reasons"><ChevronLeft aria-hidden="true" className="size-5" /></button>
+          <button type="button" className={arrow} onClick={() => slide(1)} aria-label="More reasons"><ChevronRight aria-hidden="true" className="size-5" /></button>
+        </div>
       </div>
-      <dl className="grid content-center gap-x-10 sm:grid-cols-2">
-        {reasons.map((reason) => (
-          <div key={reason.title} className="reveal border-t border-line py-5">
-            <dt className="text-lg font-semibold tracking-tight">{reason.title}</dt>
-            <dd className="mt-1.5 leading-relaxed text-mist">{reason.text}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    </section>
   );
 }

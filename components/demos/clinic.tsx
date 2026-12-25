@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Stat } from "./kit";
 
 const doctors = [
   { id: "verma", name: "Dr. A. Verma", role: "General physician", initials: "AV", color: "bg-teal-700" },
@@ -32,7 +33,12 @@ const start: Booking[] = [
   { doctor: "tiwari", day: "Wed", time: "10:30", patient: "Farah N.", status: "Booked" },
 ];
 
+const views = [["calendar", "Appointments"], ["today", "Dashboard"], ["patients", "Patients"]] as const;
+type View = (typeof views)[number][0];
+
 export function ClinicDemo() {
+  const [view, setView] = useState<View>("calendar");
+  const [search, setSearch] = useState("");
   const [doctor, setDoctor] = useState("verma");
   const [day, setDay] = useState("Mon");
   const [bookings, setBookings] = useState(start);
@@ -46,9 +52,70 @@ export function ClinicDemo() {
   const taken = (time: string) => list.find((item) => item.time === time && item.status !== "Cancelled");
   const open = times.filter((time) => !taken(time)).length;
 
+  const count = (status: Status) => bookings.filter((item) => item.day === day && item.status === status).length;
+  const doctorName = (id: string) => doctors.find((item) => item.id === id)?.name ?? "";
+  const update = (target: Booking, status: Status) => setBookings(bookings.map((item) => (item === target ? { ...item, status } : item)));
+
   return (
-    <div className="demo demo-light h-full">
-      <div className="grid h-full grid-cols-1 @4xl:grid-cols-[15rem_1fr_19rem]">
+    <div className="demo demo-light flex h-full flex-col">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-1 border-b border-slate-200 px-4 py-2 @4xl:px-5">
+        <p className="text-base font-bold tracking-tight max-sm:hidden">Lakeview Clinic</p>
+        <div role="group" aria-label="Clinic sections" className="demo-scroll flex max-w-full gap-1 overflow-x-auto p-0.5">
+          {views.map(([id, label]) => <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)} className="min-h-10 rounded-lg px-3 font-semibold text-slate-600 hover:bg-slate-100 aria-pressed:bg-teal-700 aria-pressed:text-white">{label}</button>)}
+        </div>
+      </div>
+
+      {view === "today" && (
+        <div className="min-h-[30rem] p-4 @3xl:p-6">
+          <h3 className="text-xl font-bold">{day} at a glance</h3>
+          <div className="mt-4 grid grid-cols-2 gap-3 @3xl:grid-cols-4">
+            <Stat label="Waiting now" value={`${count("Checked in")}`} note="checked in" className="border-teal-200 bg-teal-50" />
+            <Stat label="Still to come" value={`${count("Booked")}`} note="booked" />
+            <Stat label="Completed" value={`${count("Completed")}`} note="seen today" />
+            <Stat label="Cancelled" value={`${count("Cancelled")}`} note="slots reopened" />
+          </div>
+          <section className="mt-4 rounded-xl border border-slate-200 p-4">
+            <h4 className="font-semibold">Bookings by doctor</h4>
+            <ul className="mt-4 space-y-4">
+              {doctors.map((item) => {
+                const booked = bookings.filter((b) => b.doctor === item.id && b.day === day && b.status !== "Cancelled").length;
+                return (
+                  <li key={item.id} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-3">
+                    <span className="font-medium">{item.name}</span>
+                    <span className="h-2.5 overflow-hidden rounded-full bg-teal-100"><span className="block h-full rounded-full bg-teal-700 transition-[width] duration-500" style={{ width: `${(booked / times.length) * 100}%` }} /></span>
+                    <span className="tabular-nums text-slate-600">{booked} of {times.length}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <button type="button" onClick={() => setView("calendar")} className="mt-4 min-h-10 rounded-lg bg-teal-700 px-4 font-semibold text-white hover:bg-teal-800">Open the calendar</button>
+        </div>
+      )}
+
+      {view === "patients" && (
+        <div className="min-h-[30rem] p-4 @3xl:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="text-xl font-bold">Patient appointments</h3>
+            <input className="demo-input max-w-60" aria-label="Search patients" placeholder="Search by name" value={search} onChange={(event) => setSearch(event.target.value)} />
+          </div>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="border-b border-slate-300 text-slate-600"><tr><th className="py-2.5 font-medium">Patient</th><th className="font-medium max-sm:hidden">Doctor</th><th className="font-medium">When</th><th className="font-medium">Status</th></tr></thead>
+              <tbody>
+                {bookings.filter((item) => item.patient.toLowerCase().includes(search.trim().toLowerCase())).map((item, index) => (
+                  <tr key={index} className="border-b border-slate-200">
+                    <td className="py-2.5 font-semibold">{item.patient}</td><td className="max-sm:hidden">{doctorName(item.doctor)}</td><td className="tabular-nums">{item.day} {item.time}</td>
+                    <td><select aria-label={`Status for ${item.patient}, ${item.day} ${item.time}`} value={item.status} onChange={(event) => update(item, event.target.value as Status)} className={`min-h-9 rounded-lg px-2 font-semibold ${tone[item.status]}`}>{statuses.map((status) => <option key={status} className="bg-white text-slate-900">{status}</option>)}</select></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {view === "calendar" && <div className="grid flex-1 grid-cols-1 @4xl:grid-cols-[15rem_1fr_19rem]">
         <section className="border-b border-slate-200 bg-teal-50/60 p-4 @4xl:border-b-0 @4xl:border-r">
           <h3 className="text-base font-bold">Doctors</h3>
           <div className="demo-scroll mt-3 flex gap-2 overflow-x-auto p-0.5 @4xl:flex-col">
@@ -120,7 +187,7 @@ export function ClinicDemo() {
                 <select
                   aria-label={`Status for ${item.patient}`}
                   value={item.status}
-                  onChange={(event) => setBookings(bookings.map((b) => (b === item ? { ...b, status: event.target.value as Status } : b)))}
+                  onChange={(event) => update(item, event.target.value as Status)}
                   className={`mt-2 min-h-9 w-full rounded-lg px-2.5 font-semibold ${tone[item.status]}`}
                 >
                   {statuses.map((status) => <option key={status} className="bg-white text-slate-900">{status}</option>)}
@@ -130,7 +197,7 @@ export function ClinicDemo() {
             {list.length === 0 && <li className="rounded-xl bg-slate-100 p-4 text-slate-700">No bookings yet. Choose an open slot to add one.</li>}
           </ul>
         </section>
-      </div>
+      </div>}
     </div>
   );
 }

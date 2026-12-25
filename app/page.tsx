@@ -1,79 +1,58 @@
-import Link from "next/link";
+import { Consultation } from "@/components/sections/consultation";
 import { CtaBand } from "@/components/sections/cta-band";
-import { Faq } from "@/components/sections/faq";
+import { DemoBanner } from "@/components/sections/demo-banner";
+import { Figures } from "@/components/sections/figures";
 import { Hero } from "@/components/sections/hero";
-import { IndustrySelector } from "@/components/sections/industry-selector";
-import { Process } from "@/components/sections/process";
-import { ProjectCard } from "@/components/sections/project-card";
-import { ServicesGrid } from "@/components/sections/services-grid";
+import { IndustryShowcase } from "@/components/sections/industry-showcase";
+import { ProductExperience } from "@/components/sections/product-experience";
+import { SolutionsPanel } from "@/components/sections/solutions-panel";
+import { Statement } from "@/components/sections/statement";
 import { Why } from "@/components/sections/why";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { projects } from "@/data/portfolio";
+import { Ticker } from "@/components/ui/ticker";
+import { company } from "@/config/company";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "BSB Technologies | Website and Software Development in Lucknow and Barabanki",
   description:
-    "Websites, mobile apps and custom business software for schools, clinics, shops and startups in Lucknow, Barabanki and Uttar Pradesh. ₹0 upfront development fee.",
+    "Websites, mobile applications and customized business software for schools, clinics, pharmacies, retailers and restaurants in Lucknow, Barabanki and Uttar Pradesh.",
   path: "/",
 });
-
-const section = "shell py-20 lg:py-28";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <Statement />
 
-      <section className={section} aria-labelledby="services-title">
-        <SectionHeading id="services-title" title="What we build">
-          Pick the closest match. If your need sits between two of these, tell us about it and we&apos;ll work out the
-          right shape together.
-        </SectionHeading>
-        <div className="mt-12"><ServicesGrid /></div>
+      <section className="pb-16 pt-16 lg:pb-12 lg:pt-40" aria-labelledby="industries-title">
+        <div className="px-4 md:px-24 lg:px-42">
+          <p className="label mb-4">Industries We Serve</p>
+          <h2 id="industries-title" className="title-lg text-metal max-w-[488px]">Industry Verticals We Serve</h2>
+        </div>
+        <div className="my-16"><IndustryShowcase /></div>
+        <Ticker slow>
+          {[0, 1].map((key) => (
+            <span key={key} aria-hidden={key > 0 || undefined} className="text-outline whitespace-nowrap pr-24 text-(length:--ticker-size) font-bold leading-none tracking-[0.05em]">BSB Technologies: {company.tagline}</span>
+          ))}
+        </Ticker>
       </section>
 
-      <section className="border-y border-line bg-night">
-        <div className={section}>
-          <SectionHeading title="Software for the way your industry works">
-            A school office and a restaurant kitchen need very different screens. Choose yours to see where we&apos;d start.
-          </SectionHeading>
-          <div className="mt-12"><IndustrySelector /></div>
+      <SolutionsPanel />
+      <Figures />
+
+      <section className="px-2 py-4 md:py-12" aria-labelledby="products-title">
+        <div className="glass px-3 py-12 md:px-4 md:py-16">
+          <h2 id="products-title" className="title-panel text-metal text-center">Product Experience</h2>
+          <p className="mx-auto mb-12 mt-4 max-w-xl text-center text-mist">Working concept demos with fictional data. Click anything: nothing you do here is sent or saved.</p>
+          <ProductExperience />
         </div>
       </section>
 
-      <section className={section}>
-        <SectionHeading title="Try the software before you talk to us">
-          These are concept demos we built to show how we think. Every one is interactive, uses invented data and asks for
-          nothing from you.
-        </SectionHeading>
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          {projects.slice(0, 3).map((project, index) => <ProjectCard key={project.slug} project={project} wide={index === 0} />)}
-        </div>
-        <Link href="/portfolio/" className="btn btn-ghost mt-8">See all {projects.length} demos</Link>
-      </section>
-
-      <section className="border-y border-line bg-night">
-        <div className={section}>
-          <SectionHeading title="Why choose BSB Technologies" />
-          <div className="mt-12"><Why /></div>
-        </div>
-      </section>
-
-      <section className={section}>
-        <SectionHeading title="How we work">
-          Seven steps from first conversation to handover. Scope, pricing and payment terms are agreed before development
-          begins.
-        </SectionHeading>
-        <div className="mt-14"><Process /></div>
-      </section>
-
-      <section className="shell grid gap-x-16 gap-y-8 pb-20 lg:grid-cols-[1fr_1.7fr] lg:pb-28">
-        <SectionHeading title="Questions people ask first" />
-        <Faq />
-      </section>
-
-      <CtaBand />
+      <CtaBand href="#enquiry" demo={false} />
+      <Why />
+      <DemoBanner />
+      <Consultation />
     </>
   );
 }

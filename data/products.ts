@@ -33,7 +33,7 @@ export const projects: Project[] = [
     description:
       "A concept for a mid-sized school. The office can mark attendance by class, see which fees are pending, move admission enquiries forward and publish notices to parents.",
     highlights: [
-      "Mark students present or absent and watch the total change",
+      "Search the student list and mark attendance",
       "Record a pending fee payment",
       "Move an admission enquiry to the next stage",
       "Publish a notice",
@@ -52,8 +52,8 @@ export const projects: Project[] = [
     description:
       "A concept for a multi-doctor clinic. Reception picks a doctor and a day, books an open slot and updates each patient from booked to checked in to completed.",
     highlights: [
-      "Switch between doctors and days",
-      "Book an open time slot",
+      "Switch between the calendar, dashboard and patient list",
+      "Pick a doctor and book an open time slot",
       "Update a patient's booking status",
     ],
     technology: ["React", "Node.js", "PostgreSQL", "SMS gateway"],

@@ -2,132 +2,103 @@ import type { BusinessCategory, RequiredService } from "@/lib/enquiry";
 
 export type Industry = {
   slug: string;
-  /** Short label for the selector. */
-  label: string;
   title: string;
-  summary: string;
+  /** One line for the menu and page headings. */
+  line: string;
+  /** Image name in /public/images, without size or extension. */
+  image: string;
+  imageAlt: string;
+  challenges: string[];
   solutions: string[];
-  /** Which preview components/sections/industry-preview.tsx draws. */
-  preview: "school" | "clinic" | "pharmacy" | "restaurant" | "retail" | "startup";
   cta: string;
   formCategory: BusinessCategory;
   formService?: RequiredService;
-  /** Slug of a related demo in data/portfolio.ts */
-  demo?: string;
+  /** Slug of a related demo in data/products.ts */
+  product?: string;
 };
 
 export const industries: Industry[] = [
   {
-    slug: "schools",
-    label: "Schools and coaching",
-    title: "Schools and coaching institutes",
-    summary:
-      "Take admissions, attendance and fees off paper, and keep parents informed without another round of phone calls.",
-    solutions: [
-      "Professional school website",
-      "Online admissions",
-      "Student attendance",
-      "Fee management",
-      "Parent portal",
-      "Homework and notices",
-      "Android application",
+    slug: "education",
+    title: "Education",
+    line: "Schools and coaching institutes that run on more than registers.",
+    image: "education",
+    imageAlt: "Illustration of a graduation cap on a stack of books",
+    challenges: [
+      "Fees followed up by phone, one parent at a time",
+      "Attendance kept in registers nobody can search",
+      "Admission enquiries lost between visits",
     ],
-    preview: "school",
+    solutions: ["School website and online admissions", "Attendance and fee management", "Parent portal, homework and notices", "Android application"],
     cta: "Discuss your school",
     formCategory: "School",
     formService: "School management system",
-    demo: "school-management",
+    product: "school-management",
   },
   {
-    slug: "clinics",
-    label: "Clinics and hospitals",
-    title: "Clinics and hospitals",
-    summary:
-      "Help patients find the right doctor and ask for a time slot, while the front desk works from one clear list.",
-    solutions: [
-      "Doctor profiles",
-      "Appointment booking",
-      "Patient enquiries",
-      "Clinic management dashboard",
-      "Appointment scheduling",
-      "Hospital information website",
+    slug: "healthcare",
+    title: "Healthcare",
+    line: "Clinics and hospitals where patients find the right doctor and time.",
+    image: "healthcare",
+    imageAlt: "Illustration of a glass medical cross with a stethoscope",
+    challenges: [
+      "Crowded waiting rooms with no clear order",
+      "Appointments split between calls and paper",
+      "Patients unsure which doctor is available",
     ],
-    preview: "clinic",
+    solutions: ["Doctor profiles and clinic website", "Appointment booking and scheduling", "Front-desk dashboard", "Patient enquiries in one list"],
     cta: "Discuss your clinic",
     formCategory: "Clinic",
     formService: "Clinic management system",
-    demo: "clinic-appointments",
+    product: "clinic-appointments",
   },
   {
-    slug: "pharmacies",
-    label: "Medical stores",
-    title: "Medical stores and pharmacies",
-    summary: "Bill faster at the counter, catch short-dated stock early and accept delivery requests from regulars.",
-    solutions: [
-      "Medicine catalogue",
-      "Prescription upload",
-      "Inventory management",
-      "Billing software",
-      "Expiry tracking",
-      "Delivery requests",
-      "Customer rewards",
-    ],
-    preview: "pharmacy",
+    slug: "pharmacy",
+    title: "Pharmacy",
+    line: "Medical stores that bill quickly and catch expiry dates early.",
+    image: "pharmacy",
+    imageAlt: "Illustration of capsules beside a medicine bottle",
+    challenges: ["Stock that expires unnoticed on the shelf", "Slow billing at busy hours", "Reordering from memory"],
+    solutions: ["Billing linked to live stock", "Expiry and low-stock alerts", "Medicine catalogue and prescription upload", "Delivery requests and customer rewards"],
     cta: "Discuss your medical store",
     formCategory: "Medical store",
     formService: "Medical store management system",
-    demo: "medical-store",
-  },
-  {
-    slug: "restaurants",
-    label: "Restaurants and hotels",
-    title: "Restaurants and hotels",
-    summary: "Put your menu, tables and rooms online, and keep every order and reservation on one screen.",
-    solutions: [
-      "Digital menu",
-      "Table reservations",
-      "Online ordering",
-      "Room enquiries",
-      "Business website",
-      "Admin dashboard",
-    ],
-    preview: "restaurant",
-    cta: "Discuss your restaurant",
-    formCategory: "Restaurant",
+    product: "medical-store",
   },
   {
     slug: "retail",
-    label: "Retail and wholesale",
-    title: "Retail and wholesale businesses",
-    summary: "Show your products online, answer enquiries on WhatsApp and know exactly what's left on the shelf.",
-    solutions: [
-      "Product catalogue",
-      "Inventory management",
-      "Billing",
-      "WhatsApp enquiries",
-      "Order management",
-      "Sales dashboard",
-    ],
-    preview: "retail",
-    cta: "Discuss your shop",
+    title: "Retail & Distribution",
+    line: "Shops and wholesalers who want to know what sold and what's left.",
+    image: "retail",
+    imageAlt: "Illustration of cartons in a warehouse aisle",
+    challenges: ["Stock counts that never match the books", "Orders scattered across calls and chats", "No clear view of daily sales"],
+    solutions: ["Inventory and billing", "Online catalogue and store", "WhatsApp enquiries and order management", "Sales dashboard"],
+    cta: "Discuss your business",
     formCategory: "Retail shop",
-    demo: "ecommerce-storefront",
+    formService: "E-commerce",
+    product: "ecommerce-storefront",
   },
   {
-    slug: "startups",
-    label: "Startups and services",
-    title: "Startups and professional services",
-    summary: "Launch a credible first version, collect leads properly and give clients a portal of their own.",
-    solutions: [
-      "Landing pages",
-      "Lead management",
-      "Customer portals",
-      "Booking systems",
-      "Custom business software",
-    ],
-    preview: "startup",
-    cta: "Discuss your idea",
-    formCategory: "Startup",
-    demo: "business-analytics",
+    slug: "hospitality",
+    title: "Restaurants & Hospitality",
+    line: "Restaurants and hotels with tables, rooms and orders on one screen.",
+    image: "hospitality",
+    imageAlt: "Illustration of a serving dish with a raised silver cover",
+    challenges: ["Reservations taken in a notebook", "Menus that are out of date the day they're printed", "Room enquiries answered too late"],
+    solutions: ["Digital menu and online ordering", "Table reservations", "Room enquiries and hotel website", "Admin dashboard"],
+    cta: "Discuss your restaurant or hotel",
+    formCategory: "Restaurant",
+  },
+  {
+    slug: "professional-services",
+    title: "Business & Professional Services",
+    line: "Consultants, agencies and startups that need to look and run the part.",
+    image: "services",
+    imageAlt: "Illustration of layered glass panels showing a bar chart",
+    challenges: ["Leads that go cold in an inbox", "Clients asking for updates by phone", "An online presence that undersells the work"],
+    solutions: ["Website and landing pages", "Lead management", "Client portals and booking", "Custom business software"],
+    cta: "Discuss your firm",
+    formCategory: "Professional services",
+    product: "business-analytics",
   },
 ];

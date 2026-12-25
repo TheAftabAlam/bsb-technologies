@@ -14,7 +14,10 @@ export function StickyCta() {
   useEffect(() => {
     const update = () => {
       const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 260;
-      setVisible(window.scrollY > 520 && !nearEnd);
+      // Step aside while a form is on screen, so its own button is never covered.
+      const form = document.getElementById("enquiry")?.getBoundingClientRect();
+      const formShown = Boolean(form && form.top < window.innerHeight && form.bottom > 0);
+      setVisible(window.scrollY > 520 && !nearEnd && !formShown);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

@@ -1,6 +1,6 @@
 # BSB Technologies website
 
-The agency website for BSB Technologies: seven main pages, six interactive software demos and an enquiry form that saves to a private Google Sheet. It is a static Next.js site hosted on GitHub Pages.
+The agency website for BSB Technologies: six main pages, a privacy policy, six interactive software demos and an enquiry form that saves to a private Google Sheet. It is a static Next.js site hosted on GitHub Pages.
 
 ## Run it on your computer
 
@@ -24,18 +24,21 @@ npm run dev                  # http://localhost:3000
 | To change | Edit |
 | --- | --- |
 | Email, WhatsApp, phone, social links, privacy policy date | `config/company.ts` |
-| Services | `data/services.ts` |
+| Solutions | `data/solutions.ts` |
 | Industries | `data/industries.ts` |
-| Portfolio | `data/portfolio.ts` |
+| Product demos and client projects | `data/products.ts` |
+| Menu items | `config/navigation.ts` |
+| Rendered images | `public/images/` (each at 1400 and 700 px wide) |
 | Process steps, reasons, common questions | `data/content.ts` |
-| Colours and type | `app/globals.css` |
+| Colours, type sizes, spacing, button sizes | The design tokens at the top of `app/globals.css` |
+| Industry card images and layout | `components/sections/industry-showcase.tsx` |
 | Logos | `public/brand/` |
 
 Empty contact details stay hidden on the site. Push to `main` and the site updates in a few minutes.
 
-### Add a portfolio project
+### Add a project
 
-Add an entry to `data/portfolio.ts`. For a real client project (get their permission first):
+Add an entry to `data/products.ts`. For a real client project (get their permission first):
 
 ```ts
 {
@@ -84,11 +87,11 @@ While the site lives at `username.github.io/bsb-technologies/`, search engines i
 app/                         Pages, metadata, sitemap and robots.txt
 components/                  Layout, sections, form, demos and small UI pieces
 config/                      Company details and navigation
-data/                        Services, industries, portfolio and other content
+data/                        Solutions, industries, products and other content
 lib/                         Form rules, submission and URL helpers
 integrations/google-sheets/  Apps Script backend and its setup guide
 public/                      Logos, favicon and sharing image
 tests/                       Automated tests
 ```
 
-The font is Plus Jakarta Sans (SIL Open Font License), served from this site.
+The fonts are Raleway and Montserrat (figures only), both under the SIL Open Font License and served from this site.

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { industries } from "@/data/industries";
-import { projects } from "@/data/portfolio";
-import { services } from "@/data/services";
+import { projects } from "@/data/products";
+import { solutions } from "@/data/solutions";
 import { emptyEnquiry, enquiryFromParams, enquiryHref, submitEnquiry, validateEnquiry } from "@/lib/enquiry";
 import { loadBackend, sample } from "./apps-script";
 
@@ -64,7 +64,7 @@ describe("submitting", () => {
 
 describe("content", () => {
   it("has unique slugs and links industries to real projects", () => {
-    for (const list of [services, industries, projects]) expect(new Set(list.map((item) => item.slug)).size).toBe(list.length);
-    for (const industry of industries) if (industry.demo) expect(projects.map((p) => p.slug)).toContain(industry.demo);
+    for (const list of [solutions, industries, projects]) expect(new Set(list.map((item) => item.slug)).size).toBe(list.length);
+    for (const item of [...industries, ...solutions]) if (item.product) expect(projects.map((p) => p.slug)).toContain(item.product);
   });
 });

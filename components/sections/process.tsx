@@ -15,8 +15,8 @@ export function Process() {
       >
         <defs>
           <linearGradient id="process-line" x1="0" x2="1">
-            <stop stopColor="#4b86ff" />
-            <stop offset="1" stopColor="#9a72ff" />
+            <stop stopColor="#0071b2" />
+            <stop offset="1" stopColor="#f56bfa" />
           </linearGradient>
         </defs>
         <path d="M0 0H1100a100 230 0 0 1 0 460H320" fill="none" stroke="url(#process-line)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
@@ -30,7 +30,7 @@ export function Process() {
             }`}
           >
             {index < processSteps.length - 1 && (
-              <span aria-hidden="true" className="absolute left-[21px] top-11 h-full w-0.5 bg-linear-to-b from-blue to-violet lg:hidden" />
+              <span aria-hidden="true" className="absolute left-[21px] top-11 h-full w-0.5 bg-linear-to-b from-blue to-cyan lg:hidden" />
             )}
             <span aria-hidden="true" className="absolute left-0 top-0 grid size-11 place-items-center rounded-xl border border-line-strong bg-raised text-lg font-bold lg:relative">
               {index + 1}

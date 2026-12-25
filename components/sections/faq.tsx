@@ -20,7 +20,7 @@ export function Faq() {
                 aria-expanded={expanded}
                 aria-controls={`faq-answer-${index}`}
                 onClick={() => setOpen(expanded ? null : index)}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-semibold tracking-tight transition-colors hover:text-blue-lit"
+                className="flex w-full items-center justify-between gap-6 py-5 text-left text-xl font-semibold tracking-tight transition-colors hover:text-blue-lit"
               >
                 {faq.question}
                 <Plus aria-hidden="true" className={`size-5 shrink-0 text-blue-lit transition-transform duration-300 ${expanded ? "rotate-45" : ""}`} />

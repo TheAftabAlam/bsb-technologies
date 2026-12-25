@@ -12,14 +12,18 @@ export const processSteps = [
 ];
 
 export const reasons = [
-  { title: "Customized solutions", text: "Built around how you work, with only the features you'll use." },
-  { title: "Modern technology", text: "Widely used, well-supported tools, so another developer can pick it up later." },
-  { title: "Transparent discussions", text: "Scope, cost and trade-offs in plain language, before any decision." },
-  { title: "Complete guidance", text: "Domain, hosting, content, app stores: we explain each step and help you through it." },
-  { title: "Mobile-responsive design", text: "Designed for the phone first, because that's where your customers are." },
-  { title: "Deployment assistance", text: "We handle the technical launch and check everything on the live address." },
-  { title: "Staff training", text: "The people who'll use the software daily learn it from the people who built it." },
-  { title: "Post-launch support options", text: "Choose ongoing help, occasional help, or run it yourselves." },
+  { title: "Software made for you", text: "Built around how you already work, with the features you'll use and none that you won't." },
+  { title: "Guidance from start to finish", text: "Domain, hosting, content, app stores: we explain each step in plain language and help you through it." },
+  { title: "₹0 upfront development fee", text: "Start without paying a development fee first. The project itself isn't free: its price and payment milestones are agreed before work begins." },
+  { title: "Deployment handled", text: "We put your software live, check it at its real address and hand over access in your name." },
+  { title: "Training for your staff", text: "The people who'll use it every day learn it from the people who built it, using your own data." },
+  { title: "Open conversations about cost", text: "Scope, price, hosting and third-party charges are discussed in writing, before you decide anything." },
+];
+
+export const nextSteps = [
+  { title: "We read your enquiry", text: "We go through the details you send and note any questions." },
+  { title: "We contact you", text: "We call or email to understand the need. If you asked for a meeting, it's confirmed once we've agreed a time." },
+  { title: "You get a proposal", text: "Scope, price, milestones and other costs in writing. Work begins only when you agree." },
 ];
 
 export const faqs = [

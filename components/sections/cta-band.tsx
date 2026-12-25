@@ -1,24 +1,29 @@
 import Link from "next/link";
+import { demoHref } from "@/config/navigation";
 
+/** Centred headline and button over a wide blue-to-pink light. */
 export function CtaBand({
-  title = "Tell us what's slowing your business down.",
-  text = "Send a short enquiry. We'll read it, get in touch and talk through what would help, before you commit to anything.",
+  title = "Ready to Digitize Your Business?",
+  text,
+  button = "Book a Consultation",
+  href = "/contact/#enquiry",
+  demo = true,
 }: {
   title?: string;
   text?: string;
+  button?: string;
+  href?: string;
+  demo?: boolean;
 }) {
   return (
-    <section className="shell pb-24 pt-8 lg:pb-32">
-      <div className="reveal relative overflow-hidden rounded-3xl border border-line-strong bg-night px-6 py-14 sm:px-14 sm:py-20">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(36rem_24rem_at_92%_10%,rgb(43_99_246/0.55),transparent_70%),radial-gradient(28rem_20rem_at_70%_110%,rgb(143_107_255/0.4),transparent_70%)]" />
-        <svg viewBox="0 0 64 64" aria-hidden="true" className="absolute -right-10 top-1/2 hidden w-[30rem] -translate-y-1/2 opacity-30 lg:block">
-          <path d="M64 18.75H27a6.625 6.625 0 0 0 0 13.25H34a6.625 6.625 0 0 1 0 13.25H0" fill="none" stroke="#9db8ff" strokeWidth="0.35" />
-          <path d="M64 21.250H27a4.125 4.125 0 0 0 0 8.250H34a9.125 9.125 0 0 1 0 18.250H0M64 16.250H27a9.125 9.125 0 0 0 0 18.250H34a4.125 4.125 0 0 1 0 8.250H0" fill="none" stroke="#9db8ff" strokeWidth="0.18" />
-        </svg>
-        <div className="relative max-w-2xl">
-          <h2 className="title-lg">{title}</h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist">{text}</p>
-          <Link href="/contact/#enquiry" className="btn btn-primary mt-8">Book a Free Consultation</Link>
+    <section className="relative isolate my-12 overflow-x-clip px-4 py-24 lg:my-25">
+      <div aria-hidden="true" className="absolute -bottom-10 right-0 -z-10 h-full w-1/2 rounded-full bg-[linear-gradient(145deg,transparent,rgb(0_113_188/0.376),rgb(245_107_250/0.376)_99%)] blur-[72px] md:w-3/5" />
+      <div className="flex flex-col items-center gap-6 text-center">
+        <h2 className="title-lg text-metal text-balance">{title}</h2>
+        {text && <p className="max-w-2xl text-mist">{text}</p>}
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <Link href={href} className="btn btn-primary btn-lg">{button}</Link>
+          {demo && <Link href={demoHref} className="btn btn-ghost btn-lg">Book a Demo</Link>}
         </div>
       </div>
     </section>

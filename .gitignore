@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*
+
+# Private values and customer data must never be committed
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+credentials*.json
+client_secret*.json
+.clasp.json
+.clasprc.json
+*.xlsx
+*.csv
